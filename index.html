@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marrell Jann Sambilay | Professional Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --accent: #3b82f6; /* Azure Blue */
+            --accent-dark: #1d4ed8;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --bg-dark: #0a0a0f;
+            --glass: rgba(15, 15, 25, 0.85);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(29, 78, 216, 0.15) 0%, transparent 40%);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8fafc;
+            cursor: none; 
+        }
+
+        /* Custom Cursor Styles - Now Blue */
+        #cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            position: fixed;
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        #cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid var(--accent);
+            position: fixed;
+            border-radius: 50%;
+            z-index: 9998;
+            pointer-events: none;
+            transition: transform 0.15s ease-out;
+            opacity: 0.6;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            transition: transform 0.3s ease-out;
+        }
+
+        .profile-ring {
+            position: relative;
+            padding: 5px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            box-shadow: 0 0 35px var(--accent-glow);
+        }
+
+        .profile-image {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #0a0a0f;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02) translateY(-2px);
+            box-shadow: 0 12px 30px rgba(59, 130, 246, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: var(--accent);
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(0.96); }
+        }
+
+        .animate-pulse-soft {
+            animation: pulse-soft 3s infinite;
+        }
+
+        .bg-mesh {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.15;
+            background-image: radial-gradient(var(--accent) 0.5px, transparent 0.5px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        /* Hover states for custom cursor */
+        .cursor-active #cursor-ring {
+            transform: scale(1.6);
+            background: rgba(59, 130, 246, 0.15);
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <div class="bg-mesh"></div>
+
+    <main class="glass-card max-w-sm w-full p-10 relative z-10 text-center">
+        <!-- Profile Header -->
+        <div class="inline-block mb-8">
+            <div class="profile-ring">
+                <img src="pic.jpeg" alt="Marrell Jann Sambilay" class="profile-image" onerror="this.src='https://via.placeholder.com/130?text=MJS'">
+                <div class="absolute bottom-2 right-2 bg-green-500 w-5 h-5 rounded-full border-[3px] border-[#0a0a0f] animate-pulse-soft"></div>
+            </div>
+        </div>
+
+        <h1 class="text-3xl font-extrabold tracking-tight text-white mb-1">
+            Marrell Jann Sambilay
+        </h1>
+        <p class="text-blue-400 font-semibold text-xs uppercase tracking-[0.2em] mb-8">
+            BILLING ANALYST · FINANCIAL SERVICE ANALYST
+
+        </p>
+
+        <!-- Brief Intro -->
+        <p class="text-slate-400 text-sm leading-relaxed mb-8 px-2">
+            Connecting complex billing logic and financial data with clean, user-focused solutions to deliver accurate, efficient, and insight-driven financial operations.
+        </p>
+
+        <!-- CTA Action -->
+        <a href="https://www.linkedin.com/in/marrell-jann-sambilay-1a5545271" 
+           target="_blank"
+           class="btn-primary flex items-center justify-center w-full py-4 px-8 rounded-2xl font-bold text-lg mb-8 group">
+            <i class="fab fa-linkedin mr-3 text-xl transition-transform group-hover:rotate-12"></i>
+            LinkedIn Profile
+        </a>
+
+        <!-- Contact Grid -->
+        <div class="space-y-3 mb-8">
+            <a href="mailto:marrelljann.sambilay0207@gmail.com" class="contact-item flex items-center p-3 group">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center mr-3 group-hover:bg-blue-500/20">
+                    <i class="fas fa-envelope text-blue-400 text-xs"></i>
+                </div>
+                <span class="text-slate-300 text-[13px] truncate">marrelljann.sambilay0207@gmail.com</span>
+            </a>
+            <div class="contact-item flex items-center p-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center mr-3">
+                    <i class="fas fa-phone text-blue-400 text-xs"></i>
+                </div>
+                <span class="text-slate-300 text-[13px]">+63 952 478 9929</span>
+            </div>
+        </div>
+
+        <!-- Secondary Navigation -->
+        <div class="pt-6 border-t border-white/5 flex items-center justify-center gap-8">
+            <a href="https://marrelljann1234-svg.github.io/Portfolio/#experience" class="text-slate-500 hover:text-blue-400 transition-colors text-xs font-bold uppercase tracking-wider flex items-center">
+                <i class="fas fa-briefcase mr-2"></i> Experience
+            </a>
+            <a href="https://marrelljann1234-svg.github.io/Portfolio/" class="text-slate-500 hover:text-blue-400 transition-colors text-xs font-bold uppercase tracking-wider flex items-center">
+                <i class="fas fa-external-link-alt mr-2"></i> Portfolio
+            </a>
+        </div>
+    </main>
+
+    <script>
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+
+        document.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            dot.style.left = `${posX - 4}px`;
+            dot.style.top = `${posY - 4}px`;
+
+            ring.animate({
+                left: `${posX - 20}px`,
+                top: `${posY - 20}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        const targets = document.querySelectorAll('a, button, .contact-item');
+        targets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                document.body.classList.add('cursor-active');
+            });
+            target.addEventListener('mouseleave', () => {
+                document.body.classList.remove('cursor-active');
+            });
+        });
+
+        const card = document.querySelector('.glass-card');
+        document.addEventListener('mousemove', (e) => {
+            const xAxis = (window.innerWidth / 2 - e.pageX) / 65;
+            const yAxis = (window.innerHeight / 2 - e.pageY) / 65;
+            card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+        });
+    </script>
+</body>
+</html>
